@@ -1,17 +1,18 @@
 class Solution {
 public:
-    void dfs(int node, set<int>& ds, vector<vector<int>>& adj) {
+   void dfs(int node, vector<int>& vis, vector<int>& ans,
+             vector<vector<int>>& adj) {
+
+        vis[node] = 1;
+
         for (auto it : adj[node]) {
-            for (auto it : adj[node]) {
-                if (ds.find(it) == ds.end()) {
-
-                    ds.insert(it);
-
-                    dfs(it, ds, adj);
-                }
+            if (!vis[it]) {
+                ans.push_back(it);
+                dfs(it, vis, ans, adj);
             }
         }
     }
+
 
     vector<vector<int>> getAncestors(int n, vector<vector<int>>& edges) {
         int m = edges.size();
@@ -21,15 +22,18 @@ public:
             adj[v].push_back(u);
         }
 
-        vector<vector<int>> ans(n);
+       vector<vector<int>> result(n);
 
         for (int i = 0; i < n; i++) {
-            set<int> ds;
-            dfs(i, ds, adj);
+            vector<int> vis(n, 0);
+            vector<int> ans;
 
-            ans[i] = vector<int>(ds.begin(), ds.end());
+            dfs(i, vis, ans, adj);
+
+            sort(ans.begin(), ans.end());
+            result[i] = ans;
         }
 
-        return ans;
+        return result;
     }
 };
