@@ -1,48 +1,16 @@
 class Solution {
 public:
-    set<vector<int>> ans;
-    set<pair<int, vector<int>>> vis;
+    int flipLights(int n, int presses) {
+        if (presses == 0) return 1;
+        if (n == 1) return 2;
 
-    void solver(int presses, vector<int> hash) {
-        if (vis.count({presses, hash})) return;
-
-        vis.insert({presses, hash});
-
-        if (presses == 0) {
-            ans.insert(hash);
-            return;
+        if (n == 2) {
+            return presses == 1 ? 3 : 4;
         }
 
-        int n = hash.size() - 1;
-        vector<int> temp = hash;
+        if (presses == 1) return 4;
+        if (presses == 2) return 7;
 
-        for (int i = 1; i <= n; i++)
-            temp[i] = !temp[i];
-        solver(presses - 1, temp);
-
-        temp = hash;
-        for (int i = 2; i <= n; i += 2)
-            temp[i] = !temp[i];
-        solver(presses - 1, temp);
-
-        temp = hash;
-        for (int i = 1; i <= n; i += 2)
-            temp[i] = !temp[i];
-        solver(presses - 1, temp);
-
-        temp = hash;
-        for (int i = 1; i <= n; i += 3)
-            temp[i] = !temp[i];
-        solver(presses - 1, temp);
-    }
-
-    int flipLights(int n, int presses) {
-        ans.clear();
-        vis.clear();
-
-        vector<int> hash(n + 1, 1);
-        solver(presses, hash);
-
-        return ans.size();
+        return 8;
     }
 };
